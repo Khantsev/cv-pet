@@ -1,9 +1,6 @@
 /* Palette colors */
 /* https://color.romanuke.com/czvetovaya-palitra-%e2%84%964805/ */
 
-/* Placehold image */
-/* https://placehold.co/ */
-
 /*
 
 Heads
@@ -24,11 +21,57 @@ font-size
 
 */
 
+/* - Color scheme light and dark - */
+
+:root {
+  --color: light-dark(#102020, #d9e9e9);
+  --bg-color: light-dark(#d9e9e9, #102020);
+
+  /* Header */
+
+  @media (prefers-color-scheme: dark) {
+    --header--box-shadow: 0 0 25px 0 #d9e9e9;
+  }
+  --header__title--color: light-dark(#d9e9e9, #102020);
+  --header__subtitle--color: light-dark(#d9e9e9, #102020);
+
+  /* Section */
+
+  --section-article-title--color: light-dark(#2d4c4f, #78b4b7);
+
+  --section__img-box--color: light-dark(#78b4b7, #2d4c4f);
+  --section__img-box--bg-color: light-dark(#102020, rgba(217, 233, 233, 0.7));
+  --section__img-box--bg-color-hover: light-dark(
+    rgba(120, 180, 183, 0.2),
+    rgba(16, 32, 32, 0.2)
+  );
+  @media (prefers-color-scheme: dark) {
+    --section__img-box--box-shadow: 0 0 20px 0 #d9e9e9;
+    --section__img-box--box-shadow-hover: 0 0 20px 0 #83241e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --section__video--filter: brightness(70%);
+    --section__video--box-shadow: 0 0 22px 0 #d9e9e9;
+  }
+
+  --section__table-th-td--border-color: light-dark(#000000, #d9e9e9);
+
+  /* Footer */
+
+  --form__input-textarea--bg-color: light-dark(#d9e9e9, #102020);
+  --form__input-textarea--focus: light-dark(#102020, #d9e9e9);
+  --form-button--bg-color: light-dark(#d9e9e9, #102020);
+  --footer__copyright--color: light-dark(#d9e9e9, #102020);
+}
+
+/* - - - - */
+
 body {
   margin: 0;
   font-family: 'Arial', 'Helvetica', sans-serif;
-  color: #102020;
-  background-color: #d9e9e9;
+  color: var(--color);
+  background-color: var(--bg-color);
 }
 
 /* * General * */
@@ -55,6 +98,7 @@ a {
   padding: 36px 0;
   text-align: center;
   background-color: #78b4b7;
+  box-shadow: var(--header--box-shadow);
 }
 .header__avatar {
   width: 200px;
@@ -64,12 +108,12 @@ a {
 .header__title {
   margin: 12px 0 24px;
   font-size: 40px;
-  color: #d9e9e9;
+  color: var(--header__title--color);
 }
 .header__subtitle {
   display: block;
   font-size: 24px;
-  color: #d9e9e9;
+  color: var(--header__subtitle--color);
 }
 
 /* * * * * */
@@ -85,7 +129,7 @@ a {
 /* general section, article, details */
 .section__title,
 .article__title {
-  color: #2d4c4f;
+  color: var(--section-article-title--color);
 }
 
 details[open] > summary:first-of-type {
@@ -146,12 +190,27 @@ details[open] > summary:first-of-type {
   gap: 20px;
 }
 .section__img-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 250px;
   height: 250px;
-  transition: background-color 0.5s;
+  color: var(--section__img-box--color);
+  background-color: var(--section__img-box--bg-color);
+  border-radius: 4px;
+  box-shadow: var(--section__img-box--box-shadow);
+  transition:
+    color 0.5s,
+    background-color 0.5s,
+    box-shadow 0.5s;
+}
+.section__img-signature {
+  font-size: 20px;
 }
 .section__img-box:hover {
-  background-color: rgba(217, 233, 233, 0.5);
+  color: #83241e;
+  background-color: var(--section__img-box--bg-color-hover);
+  box-shadow: var(--section__img-box--box-shadow-hover);
 }
 .section__img {
   border-radius: 4px;
@@ -166,6 +225,8 @@ details[open] > summary:first-of-type {
   height: 500px;
   border: none;
   border-radius: 4px;
+  filter: var(--section__video--filter);
+  box-shadow: var(--section__video--box-shadow);
 }
 @media (max-width: 767px) {
   .section__video {
@@ -192,7 +253,8 @@ details[open] > summary:first-of-type {
 .section__table td {
   width: 230px;
   padding: 10px;
-  border: 1px solid #000000;
+  border: 1px solid;
+  border-color: var(--section__table-th-td--border-color);
 }
 /*  */
 
@@ -222,9 +284,15 @@ details[open] > summary:first-of-type {
 .form__textarea {
   width: 230px;
   padding: 10px;
-  background-color: #d9e9e9;
+  background-color: var(--form__input-textarea--bg-color);
   border: none;
   border-radius: 4px;
+}
+.form__input:focus,
+.form__textarea:focus {
+  outline: none;
+  border: 1px solid;
+  border-color: var(--form__input-textarea--focus);
 }
 .form__textarea {
   resize: none;
@@ -236,7 +304,7 @@ details[open] > summary:first-of-type {
   padding: 10px;
   letter-spacing: 0.5px;
   text-align: center;
-  background-color: #d9e9e9;
+  background-color: var(--form-button--bg-color);
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -253,7 +321,7 @@ details[open] > summary:first-of-type {
 .footer__copyright {
   display: block;
   margin: 16px 0 0;
-  color: #d9e9e9;
+  color: var(--footer__copyright--color);
 }
 
 /* * * * * */
